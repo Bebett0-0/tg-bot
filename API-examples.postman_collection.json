@@ -1,0 +1,365 @@
+{
+  "info": {
+    "name": "Bot Builder API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Company\",\n  \"email\": \"company@example.com\",\n  \"password\": \"securepassword123\",\n  \"passwordConfirm\": \"securepassword123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"company@example.com\",\n  \"password\": \"securepassword123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/auth/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bots",
+      "item": [
+        {
+          "name": "Create Bot",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/bots",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"botName\": \"Support Bot\",\n  \"telegramToken\": \"123:ABCDEFghijklmnopqrstuvwxyz\",\n  \"description\": \"Customer support assistant\",\n  \"systemPrompt\": \"You are a helpful customer support bot. Answer questions about products and services. Be polite and professional. Keep responses short (max 3-4 sentences).\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Bots",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/bots",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get Bot Configuration",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/bots/{{botId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update Bot",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/bots/{{botId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"botName\": \"Updated Bot Name\",\n  \"description\": \"Updated description\",\n  \"systemPrompt\": \"Updated system prompt\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Activate Bot",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/bots/{{botId}}/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate Bot",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/bots/{{botId}}/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"inactive\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Bot",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/bots/{{botId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bot Actions",
+      "item": [
+        {
+          "name": "Create Action",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/bots/{{botId}}/actions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"/help\",\n  \"description\": \"Show help message\",\n  \"type\": \"command\",\n  \"handlerCode\": \"console.log('help command')\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Actions",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/bots/{{botId}}/actions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update Action",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/bots/{{botId}}/actions/{{actionId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description\",\n  \"enabled\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Action",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/bots/{{botId}}/actions/{{actionId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bot Integrations",
+      "item": [
+        {
+          "name": "Create Integration",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/bots/{{botId}}/integrations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceName\": \"booking_system\",\n  \"apiKey\": \"secret_api_key_123\",\n  \"apiUrl\": \"https://api.booking.com\",\n  \"config\": {\n    \"businessId\": \"123\",\n    \"timezone\": \"UTC\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "List Integrations",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/bots/{{botId}}/integrations",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update Integration",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/bots/{{botId}}/integrations/{{integrationId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apiKey\": \"new_api_key_456\",\n  \"config\": {\n    \"businessId\": \"456\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Integration",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/bots/{{botId}}/integrations/{{integrationId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conversations",
+      "item": [
+        {
+          "name": "List Conversations",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/bots/{{botId}}/conversations",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get Conversation Messages",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/bots/{{botId}}/conversations/{{conversationId}}/messages",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_TOKEN"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

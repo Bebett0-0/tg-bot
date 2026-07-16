@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bot Builder Dashboard</title>
+    <link rel="stylesheet" href="/dashboard/style.css" />
+    <link rel="icon" href="/dashboard/favicon.ico" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Alert (visible on ALL views) -->
+      <div id="alert"></div>
+
+      <!-- Auth Forms -->
+      <div id="authContainer" class="auth-form">
+        <div id="loginForm">
+          <h2>Login</h2>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Password" />
+          </div>
+          <button type="button" class="btn" id="loginBtn">Login</button>
+          <div class="toggle-form">
+            Don't have account?
+            <button type="button" id="toggleToRegister">Register</button>
+          </div>
+        </div>
+
+        <div id="registerForm" class="hidden">
+          <h2>Register</h2>
+          <div class="form-group">
+            <label for="registerName">Business Name</label>
+            <input type="text" id="registerName" placeholder="Your Company" />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="your@email.com"
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Password"
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerPasswordConfirm">Confirm Password</label>
+            <input
+              type="password"
+              id="registerPasswordConfirm"
+              placeholder="Confirm Password"
+            />
+          </div>
+          <button type="button" class="btn" id="registerBtn">Register</button>
+          <div class="toggle-form">
+            Already registered?
+            <button type="button" id="toggleToLogin">Login</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dashboard" class="hidden">
+        <div class="header">
+          <h1>Bot Builder Dashboard</h1>
+          <button type="button" class="logout-btn" id="logoutBtn">
+            Logout
+          </button>
+        </div>
+
+        <!-- Create Bot Section -->
+        <div class="create-bot">
+          <h2>Create New Bot</h2>
+          <div class="create-bot-form">
+            <div class="form-group">
+              <label for="botName">Bot Name</label>
+              <input type="text" id="botName" placeholder="My Awesome Bot" />
+            </div>
+            <div class="form-group">
+              <label for="botToken">Telegram Token</label>
+              <input type="text" id="botToken" placeholder="123:ABCDEF..." />
+            </div>
+            <div class="form-group">
+              <label for="botDescription">Description</label>
+              <input
+                type="text"
+                id="botDescription"
+                placeholder="What does this bot do?"
+              />
+            </div>
+            <div class="form-group">
+              <label for="botPrompt">System Prompt</label>
+              <textarea
+                id="botPrompt"
+                placeholder="Instructions for the AI..."
+              ></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn" id="createBotBtn">
+            Create Bot
+          </button>
+        </div>
+
+        <!-- Bots List -->
+        <h2 id="botsHeading">Your Bots</h2>
+        <div class="bots-grid" id="botsList"></div>
+      </div>
+    </div>
+
+    <!-- Edit Bot Modal -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>Edit Bot Settings</h2>
+        <div id="editModalContent"></div>
+      </div>
+    </div>
+
+    <script src="/dashboard/app.js"></script>
+  </body>
+</html>
